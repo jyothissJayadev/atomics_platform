@@ -1,0 +1,20 @@
+{
+  "name": "agentic-bot",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:all",
+    "dev:all": "concurrently --kill-others-on-fail --names backend,frontend,admin \"npm run dev --workspace=apps/backend\" \"npm run dev --workspace=apps/frontend\" \"npm run dev --workspace=apps/admin\"",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "test": "npm test --workspace=apps/backend",
+    "seed:admin": "node apps/backend/scripts/seedAdmin.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

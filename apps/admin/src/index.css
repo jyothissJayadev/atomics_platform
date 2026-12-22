@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #080808;
+}
+
+/* --- Premium Scrollbar Styling --- */
+
+/* 1. Target the scrollbar as a whole */
+::-webkit-scrollbar {
+  width: 10px; /* Wider for better usability */
+  height: 10px; /* For horizontal scrollbars */
+}
+
+/* 2. The Track (the background of the scrollbar) */
+::-webkit-scrollbar-track {
+  background: #121212; /* Matches a deep obsidian theme but slightly lighter for visibility */
+  border-radius: 10px;
+}
+
+/* 3. The Thumb (the draggable element) */
+::-webkit-scrollbar-thumb {
+  background: #444444; /* Slate-like dark gray for clear contrast */
+  border: 2px solid #121212; /* Creates a clean padding effect matching the track */
+  border-radius: 10px;
+  background-clip: padding-box;
+}
+
+/* 4. Thumb Hover Effect */
+::-webkit-scrollbar-thumb:hover {
+  background: #666666; /* Brightens on hover */
+}
+
+/* 5. Thumb Active/Pressed Effect */
+::-webkit-scrollbar-thumb:active {
+  background: #888888;
+}
+
+/* Firefox Support (Only applied if the browser does not support ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: #444444 #121212;
+  }
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Optional: Smooth Scrolling for the entire app */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Option styling for select dropdowns to prevent white-on-white text in Chrome/Edge */
+select option {
+  background-color: #18181b; /* Zinc 900 */
+  color: #ffffff;            /* White text */
+}
+
+/* ForceGraph Tooltip Styling */
+.scene-tooltip {
+  position: absolute !important;
+  pointer-events: none !important;
+  z-index: 99999 !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 11px !important;
+  color: #ffffff !important;
+  background: #121216 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
